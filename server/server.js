@@ -14,7 +14,7 @@ app.use(cors()); // allows requests from react frontend
 app.use(express.json()); // converts incoming JSON into a javascript object so we can access it through req.body
 // when someone visits (any request)
 app.get("/", (req, res) => {
-  res.send("Server is running");
+  res.send("Server is running, Hello from backend");
 });
 
 app.post("/signup", (req, res) => {
@@ -23,6 +23,15 @@ app.post("/signup", (req, res) => {
   res.json({
     success: true,
     message: "Signup api working",
+  });
+});
+
+app.post("/login", (req, res) => {
+  console.log("login api called");
+  console.log(req.body);
+  res.json({
+    success: true,
+    message: "Login api working",
   });
 });
 
