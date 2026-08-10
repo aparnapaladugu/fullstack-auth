@@ -28,10 +28,47 @@ app.post("/signup", (req, res) => {
 
 app.post("/login", (req, res) => {
   console.log("login api called");
+  const { email, password } = req.body;
+  if (!email && !password) {
+    return res.status(400).json({
+      success: false,
+      message: "Email and password are required",
+    });
+  }
+  if (!email) {
+    return res.status(400).json({
+      suucess: false,
+      message: "Email is required",
+    });
+  }
+  if (!password) {
+    return res.status(400).json({
+      success: false,
+      message: "Password is required",
+    });
+  }
+  // to read the users.json file and parse it into a javascript object
+  const users = JSON.parse(fs.readFileSync("users.json", "utf-8"));
+  // fing by user by email and password
+  const user = users.find((user) => user.email === email && user.password === password);
+  if (!user) {
+    return res.status(401).json({
+      suucess: false,
+      message: "USer not found",
+    });
+  }
+  //login success
+  if (user.password !== password) {
+    return res.status(401).json({
+      success: false,
+      message: "Incorrect password",
+    });
+  }
+
   console.log(req.body);
   res.json({
     success: true,
-    message: "Login api working",
+    message: "Login successful",
   });
 });
 
