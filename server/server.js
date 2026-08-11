@@ -19,15 +19,62 @@ app.get("/", (req, res) => {
 
 app.post("/signup", (req, res) => {
   console.log("signup api called");
-  console.log(req.body);
+  const { name, email, password } = req.body;
+  if (!name && !email && !password) {
+    return res.status(400).json({
+      success: false,
+      message: "Name, email and password are required",
+    });
+  }
+  if (!name) {
+    return res.status(400).json({
+      success: false,
+      message: "Name is required",
+    });
+  }
+  if (!email) {
+    return res.status(400).json({
+      success: false,
+      message: "Email is required",
+    });
+  }
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid email format",
+    });
+  }
+  if (!password) {
+    return res.status(400).json({
+      success: false,
+      message: "Password is required",
+    });
+  }
+  const users = JSON.parse(fs.readFileSync("users.json", "utf-8"));
+  const userExists = users.find((user) => user.email === email);
+  if (userExists) {
+    return res.status(400).json({
+      success: false,
+      message: "User already exists",
+    });
+  }
+  const newUser = {
+    name,
+    email,
+    password,
+  };
+  users.push(newUser);
+  fs.writeFileSync("users.json", JSON.stringify(users));
+
+  console.log(users, "users");
   res.json({
     success: true,
-    message: "Signup api working",
+    message: "User signed up successfully",
   });
 });
 
 app.post("/login", (req, res) => {
-  console.log("login api called");
   const { email, password } = req.body;
   if (!email && !password) {
     return res.status(400).json({
@@ -37,7 +84,7 @@ app.post("/login", (req, res) => {
   }
   if (!email) {
     return res.status(400).json({
-      suucess: false,
+      success: false,
       message: "Email is required",
     });
   }
@@ -53,8 +100,8 @@ app.post("/login", (req, res) => {
   const user = users.find((user) => user.email === email && user.password === password);
   if (!user) {
     return res.status(401).json({
-      suucess: false,
-      message: "USer not found",
+      success: false,
+      message: "User not found",
     });
   }
   //login success
