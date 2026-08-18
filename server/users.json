@@ -1,1 +1,17 @@
-[{"name":"zygal","email":"aparnadevi124@gmail.com","password":"Appu@124"},{"name":"zygal","email":"aparnadevi123@gmail.com","password":"Appu@124"}]
+[
+  {
+    "name": "zygal",
+    "email": "aparnadevi124@gmail.com",
+    "password": "Appu@124"
+  },
+  {
+    "name": "zygal",
+    "email": "aparnadevi123@gmail.com",
+    "password": "Appu@124"
+  },
+  {
+    "name": "aparna devi",
+    "email": "aparna124@gmail.com",
+    "password": "Appu@124"
+  }
+]
